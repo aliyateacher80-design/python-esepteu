@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Есептеу Ойыны</title>
+    <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.0/Sortable.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f0f8ff; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+        .game-container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); max-width: 600px; width: 100%; }
+        h1 { color: #2c3e50; text-align: center; font-size: 24px; }
+        p { text-align: center; color: #7f8c8d; }
+        .match-area { display: flex; justify-content: space-between; margin-top: 20px; }
+        .column { width: 45%; }
+        .item { background: #fff; border: 2px solid #3498db; border-radius: 8px; padding: 12px; margin-bottom: 10px; text-align: center; cursor: grab; transition: 0.3s; font-weight: bold; }
+        .static-item { background: #ecf0f1; border: 2px solid #bdc3c7; color: #34495e; cursor: default; }
+        .check-btn { display: block; width: 100%; padding: 15px; background: #2ecc71; color: white; border: none; border-radius: 8px; font-size: 18px; cursor: pointer; margin-top: 20px; }
+        .check-btn:hover { background: #27ae60; }
+        .result { margin-top: 20px; text-align: center; font-weight: bold; font-size: 18px; }
+    </style>
+</head>
+<body>
+
+<div class="game-container">
+    <h1>2-ойын: Python-да есептеу</h1>
+    <p>Сол жақтағы өрнектерге оң жақтан тиісті жауаптарды жылжытып сәйкестендіріңіз</p>
+
+    <div class="match-area">
+        <div class="column">
+            <div class="item static-item">15 // 4</div>
+            <div class="item static-item">15 % 4</div>
+            <div class="item static-item">2 ** 4</div>
+            <div class="item static-item">20 / 5</div>
+            <div class="item static-item">10 + 2 * 3</div>
+        </div>
+        <div class="column" id="sortable-list">
+            <div class="item" data-id="3">3</div>
+            <div class="item" data-id="1">1</div>
+            <div class="item" data-id="16">16</div>
+            <div class="item" data-id="4.0">4.0</div>
+            <div class="item" data-id="16_2">16</div>
+        </div>
+    </div>
+
+    <button class="check-btn" onclick="checkAnswers()">Тексеру</button>
+    <div id="result" class="result"></div>
+</div>
+
+<script>
+    const sortable = new Sortable(document.getElementById('sortable-list'), {
+        animation: 150,
+        ghostClass: 'blue-background-class'
+    });
+
+    function checkAnswers() {
+        const correctOrder = ["3", "3", "16", "4.0", "16_2"]; // Жауаптардың реті
+        const items = document.querySelectorAll('#sortable-list .item');
+        let correctCount = 0;
+
+        // Бұл логика қарапайым: 15//4 = 3, 15%4 = 3, 2**4 = 16, 20/5 = 4.0, 10+2*3=16
+        // Жауаптарды ретімен тексерейік
+        const answers = Array.from(items).map(item => item.textContent.trim());
+        const logic = [
+            answers[0] == "3",
+            answers[1] == "3",
+            answers[2] == "16",
+            answers[3] == "4.0",
+            answers[4] == "16"
+        ];
+
+        correctCount = logic.filter(Boolean).length;
+
+        const resultDiv = document.getElementById('result');
+        if (correctCount === 5) {
+            resultDiv.innerHTML = "Жарайсың! Барлығы дұрыс! 🎉";
+            resultDiv.style.color = "#2ecc71";
+        } else {
+            resultDiv.innerHTML = "Қателер бар. Қайтадан есептеп көр! (Дұрыс: " + correctCount + "/5)";
+            resultDiv.style.color = "#e74c3c";
+        }
+    }
+</script>
+
+</body>
+</html>
